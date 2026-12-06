@@ -1,0 +1,12 @@
+threads=0
+inference     415.05  410.11  494.43
+total         416.68  411.15  495.84
+threads=4
+inference     377.44  370.23  432.08
+total         378.41  371.23  433.12
+threads=8
+inference     295.64  286.14  359.60
+total         296.58  287.04  360.62
+threads=16
+inference     323.97  320.85  378.02
+total         325.01  321.80  379.44

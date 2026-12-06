@@ -3,7 +3,7 @@ third_party/
 models/*.onnx
 samples/images/
 out/
-bench/*.log
+
 bin/
 obj/
 *.user

@@ -1,0 +1,22 @@
+model loaded (private 4.2 -> 41.7 MB)
+bench: samples/images/bicycle_race.jpg (1280x960), 1000 iterations
+  iter     1  working set 273.0 MB  private 264.4 MB  total 296.6 ms
+  iter   100  working set 274.1 MB  private 265.2 MB  total 344.1 ms
+  iter   200  working set 274.1 MB  private 265.1 MB  total 340.6 ms
+  iter   300  working set 274.1 MB  private 265.1 MB  total 348.4 ms
+  iter   400  working set 274.1 MB  private 265.1 MB  total 344.1 ms
+  iter   500  working set 274.1 MB  private 265.1 MB  total 322.4 ms
+  iter   600  working set 274.1 MB  private 265.1 MB  total 325.4 ms
+  iter   700  working set 274.1 MB  private 265.1 MB  total 350.6 ms
+  iter   800  working set 274.1 MB  private 265.1 MB  total 366.3 ms
+  iter   900  working set 274.2 MB  private 265.2 MB  total 392.9 ms
+  iter  1000  working set 274.3 MB  private 265.2 MB  total 344.1 ms
+
+stage        avg(ms)   p50     p95
+preprocess      1.15    1.03    1.93
+inference     365.72  351.47  451.28
+postprocess     0.11    0.08    0.23
+total         366.98  352.71  452.75
+first call total 296.65 ms, steady-state avg (iter 2..N) 367.05 ms
+memory (private MB): before 45.2, after 1st 264.4, after 1000 265.2 (delta since 1st +0.78)
+memory (working set MB): before 53.8, after 1st 273.0, after 1000 274.3 (delta since 1st +1.29)
