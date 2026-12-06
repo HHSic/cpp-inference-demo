@@ -1,0 +1,82 @@
+<Window x:Class="InferenceDemo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="InferenceCore WPF 클라이언트 (P/Invoke)" Width="1280" Height="820">
+    <DockPanel>
+        <!-- model / commands -->
+        <Grid DockPanel.Dock="Top" Margin="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="모델(.onnx)" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox Grid.Column="1" Text="{Binding ModelPath, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center" />
+            <Button Grid.Column="2" Content="모델 로드" Command="{Binding LoadModelCommand}" Margin="8,0,0,0" Padding="12,4" />
+            <Button Grid.Column="3" Content="이미지 열기" Command="{Binding OpenImageCommand}" Margin="8,0,0,0" Padding="12,4" />
+            <Button Grid.Column="4" Content="반복 100회" Command="{Binding BenchmarkCommand}" Margin="8,0,0,0" Padding="12,4" />
+        </Grid>
+
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem Content="{Binding Status}" />
+            <Separator />
+            <StatusBarItem Content="{Binding TimingText}" />
+        </StatusBar>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="320" />
+            </Grid.ColumnDefinitions>
+
+            <!-- image + overlay. The inner grid uses image pixel coordinates,
+                 the Viewbox scales image and boxes together. -->
+            <Border Background="#202020">
+                <Viewbox Stretch="Uniform">
+                    <Grid Width="{Binding ImageWidth}" Height="{Binding ImageHeight}">
+                        <Image Source="{Binding ImageSource}" Stretch="Fill" />
+                        <ItemsControl ItemsSource="{Binding Detections}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <Canvas />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemContainerStyle>
+                                <Style TargetType="ContentPresenter">
+                                    <Setter Property="Canvas.Left" Value="{Binding X}" />
+                                    <Setter Property="Canvas.Top" Value="{Binding Y}" />
+                                </Style>
+                            </ItemsControl.ItemContainerStyle>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <!-- Canvas: the caption may be wider than a small box without being cut off -->
+                                    <Canvas>
+                                        <Rectangle Width="{Binding Width}" Height="{Binding Height}"
+                                                   Stroke="{Binding Brush}" StrokeThickness="{Binding StrokeThickness}" />
+                                        <Border Background="{Binding Brush}">
+                                            <TextBlock Text="{Binding Caption}" Foreground="White" FontSize="{Binding FontSize}" Margin="4,0" />
+                                        </Border>
+                                    </Canvas>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </Viewbox>
+            </Border>
+
+            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" />
+
+            <DataGrid Grid.Column="2" ItemsSource="{Binding Detections}" AutoGenerateColumns="False" IsReadOnly="True"
+                      HeadersVisibility="Column">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="클래스" Binding="{Binding Label}" Width="100" />
+                    <DataGridTextColumn Header="점수" Binding="{Binding Score, StringFormat=0.00}" Width="50" />
+                    <DataGridTextColumn Header="박스 (x, y, w, h)" Binding="{Binding BoxText}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </DockPanel>
+</Window>
