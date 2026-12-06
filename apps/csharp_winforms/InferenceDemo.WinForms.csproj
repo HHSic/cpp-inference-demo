@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>InferenceDemo</RootNamespace>
+    <AssemblyName>InferenceDemo</AssemblyName>
+    <!-- native build output of the CMake project -->
+    <NativeBinDir>$(MSBuildThisFileDirectory)..\..\build\bin\Release\</NativeBinDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(NativeBinDir)InferenceCore.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(NativeBinDir)opencv_world*.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+</Project>
